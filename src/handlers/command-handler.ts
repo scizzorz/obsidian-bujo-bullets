@@ -8,6 +8,11 @@ function getBulletCharacter(line: string): string {
   return match ? (match[1] ?? ' ') : ''
 }
 
+function getBulletText(line: string): string {
+  const match = line.match(/- \[.?\]\s*(.*)/)
+  return match ? match[1].trim() : line.trim()
+}
+
 export class CommandHandler {
   private plugin: BuJoPlugin;
 
@@ -74,7 +79,9 @@ export class CommandHandler {
             const sorted = [...lines].sort((a, b) => {
               const ai = SORT_ORDER.indexOf(getBulletCharacter(a))
               const bi = SORT_ORDER.indexOf(getBulletCharacter(b))
-              return (ai === -1 ? Infinity : ai) - (bi === -1 ? Infinity : bi)
+              const categoryDiff = (ai === -1 ? Infinity : ai) - (bi === -1 ? Infinity : bi)
+              if (categoryDiff !== 0) return categoryDiff
+              return getBulletText(a).localeCompare(getBulletText(b))
             })
 
             for (let i = start; i <= end; i++) editor.setLine(i, sorted[i - start])
