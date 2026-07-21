@@ -11,15 +11,16 @@ import {
 export type Bullet = {
   name: string
   character: string
+  icon: string
 }
 
 export const AVAILABLE_BULLETS_TYPES: Bullet[] = [
-  { name: 'Incomplete', character: ' ' },
-  { name: 'Complete', character: 'x' },
-  { name: 'Irrelevant', character: '-' },
-  { name: 'Migrated', character: '>' },
-  { name: 'Scheduled', character: '<' },
-  { name: 'Event', character: 'o' },
+  { name: 'Incomplete', character: ' ', icon: 'square' },
+  { name: 'Complete', character: 'x', icon: 'square-check' },
+  { name: 'Irrelevant', character: '-', icon: 'square-minus' },
+  { name: 'Migrated', character: '>', icon: 'square-arrow-right' },
+  { name: 'Scheduled', character: '<', icon: 'calendar-check-2' },
+  { name: 'Event', character: 'o', icon: 'calendar' },
 ]
 
 export default class BuJoPlugin extends Plugin {

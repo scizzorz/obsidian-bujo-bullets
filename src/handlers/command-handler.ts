@@ -10,10 +10,11 @@ export class CommandHandler {
   }
 
   setup() {
-    AVAILABLE_BULLETS_TYPES.forEach(({ name, character }) => {
+    AVAILABLE_BULLETS_TYPES.forEach(({ name, character, icon }) => {
       this.plugin.addCommand({
         id: `change-bullet-to-${character.toLowerCase()}`,
         name: `Change bullet to ${name}`,
+        icon,
         editorCheckCallback: (checking, editor, view) => {
           const cursor = editor.getCursor()
           const line = editor.getLine(cursor.line)
