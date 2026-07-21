@@ -15,16 +15,19 @@ input[data-task=">"],
 input[data-task="<"],
 input[data-task="o"],
 input[data-task="/"],
+input[data-task="x"],
 li[data-task="-"] > input,
 li[data-task=">"] > input,
 li[data-task="<"] > input,
 li[data-task="o"] > input,
 li[data-task="/"] > input,
+li[data-task="x"] > input,
 li[data-task="-"] > p > input,
 li[data-task=">"] > p > input,
 li[data-task="<"] > p > input,
 li[data-task="o"] > p > input,
-li[data-task="/"] > p > input {
+li[data-task="/"] > p > input,
+li[data-task="x"] > p > input {
   &:checked {
     --checkbox-marker-color: transparent;
     border:none;
@@ -90,6 +93,31 @@ li[data-task="/"] > p > input {
   &:checked {
     color:var(--text-faint);
     -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHg9IjMiIHk9IjMiIHJ4PSIyIi8+PGxpbmUgeDE9IjkiIHgyPSIxNSIgeTE9IjE1IiB5Mj0iOSIvPjwvc3ZnPg==");
+  }
+}
+
+/* [ ] Incomplete Task */
+input[data-task=" "],
+li[data-task=" "] > input,
+li[data-task=" "] > p > input {
+  -webkit-appearance: none;
+  appearance: none;
+  border: none;
+  border-radius: 0;
+  background-image: none;
+  background-color: currentColor;
+  -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHg9IjMiIHk9IjMiIHJ4PSIyIi8+PC9zdmc+");
+  -webkit-mask-size: var(--checkbox-icon);
+  -webkit-mask-position: 50% 50%;
+}
+
+/* [x] Complete Task */
+input[data-task="x"],
+li[data-task="x"] > input,
+li[data-task="x"] > p > input {
+  &:checked {
+    color: var(--interactive-accent);
+    -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHg9IjMiIHk9IjMiIHJ4PSIyIi8+PHBhdGggZD0ibTkgMTIgMiAyIDQtNCIvPjwvc3ZnPg==");
   }
 }
 
