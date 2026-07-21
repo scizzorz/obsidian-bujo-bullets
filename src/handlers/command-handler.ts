@@ -1,6 +1,13 @@
 import BuJoPlugin, { AVAILABLE_BULLETS_TYPES } from "src";
 import { isBulletText, updateBulletType } from "src/core/bullet-utils";
 
+const SORT_ORDER = ['o', ' ', '/', 'x', '<', '>', '-']
+
+function getBulletCharacter(line: string): string {
+  const match = line.match(/- \[(.)?\]/)
+  return match ? (match[1] ?? ' ') : ''
+}
+
 export class CommandHandler {
   private plugin: BuJoPlugin;
 
@@ -30,17 +37,54 @@ export class CommandHandler {
                 console.error(`Type ${character} not found`)
                 return false
               }
-              
+
               const newText = updateBulletType(line, newType)
               editor.setLine(cursor.line, newText)
             }
-      
+
             return true
           }
-      
+
           return false;
         },
       });
     });
+
+    this.plugin.addCommand({
+      id: 'sort-bullets',
+      name: 'Sort bullets',
+      icon: 'square-chart-gantt',
+      editorCheckCallback: (checking, editor) => {
+        const cursor = editor.getCursor()
+        const isBullet = isBulletText(editor.getLine(cursor.line))
+
+        if (isBullet) {
+          if (!checking) {
+            const lineCount = editor.lineCount()
+
+            let start = cursor.line
+            let end = cursor.line
+
+            while (start > 0 && isBulletText(editor.getLine(start - 1))) start--
+            while (end < lineCount - 1 && isBulletText(editor.getLine(end + 1))) end++
+
+            const lines: string[] = []
+            for (let i = start; i <= end; i++) lines.push(editor.getLine(i))
+
+            const sorted = [...lines].sort((a, b) => {
+              const ai = SORT_ORDER.indexOf(getBulletCharacter(a))
+              const bi = SORT_ORDER.indexOf(getBulletCharacter(b))
+              return (ai === -1 ? Infinity : ai) - (bi === -1 ? Infinity : bi)
+            })
+
+            for (let i = start; i <= end; i++) editor.setLine(i, sorted[i - start])
+          }
+
+          return true
+        }
+
+        return false
+      }
+    })
   }
 }
