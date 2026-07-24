@@ -13,19 +13,19 @@ If your plugin does not need CSS, delete this file.
 input[data-task="-"],
 input[data-task=">"],
 input[data-task="<"],
-input[data-task="o"],
+input[data-task="*"],
 input[data-task="/"],
 input[data-task="x"],
 li[data-task="-"] > input,
 li[data-task=">"] > input,
 li[data-task="<"] > input,
-li[data-task="o"] > input,
+li[data-task="*"] > input,
 li[data-task="/"] > input,
 li[data-task="x"] > input,
 li[data-task="-"] > p > input,
 li[data-task=">"] > p > input,
 li[data-task="<"] > p > input,
-li[data-task="o"] > p > input,
+li[data-task="*"] > p > input,
 li[data-task="/"] > p > input,
 li[data-task="x"] > p > input {
   &:checked {
@@ -76,10 +76,10 @@ li[data-task="<"] > p > input {
   }
 }
 
-/* [o] Event */
-input[data-task="o"],
-li[data-task="o"] > input,
-li[data-task="o"] > p > input {
+/* [*] Event */
+input[data-task="*"],
+li[data-task="*"] > input,
+li[data-task="*"] > p > input {
   &:checked {
     -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNOCAydjQiLz48cGF0aCBkPSJNMTYgMnY0Ii8+PHJlY3Qgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiB4PSIzIiB5PSI0IiByeD0iMiIvPjxwYXRoIGQ9Ik0zIDEwaDE4Ii8+PC9zdmc+");
   }

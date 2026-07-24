@@ -21,7 +21,7 @@ export const AVAILABLE_BULLETS_TYPES: Bullet[] = [
   { name: 'Irrelevant', character: '-', icon: 'square-minus' },
   { name: 'Migrated', character: '>', icon: 'square-arrow-right' },
   { name: 'Scheduled', character: '<', icon: 'calendar-check-2' },
-  { name: 'Event', character: 'o', icon: 'calendar' },
+  { name: 'Event', character: '*', icon: 'calendar' },
 ]
 
 export default class BuJoPlugin extends Plugin {
