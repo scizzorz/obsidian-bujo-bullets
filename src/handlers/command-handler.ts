@@ -1,7 +1,6 @@
 import BuJoPlugin, { AVAILABLE_BULLETS_TYPES } from "src";
 import { isBulletText, updateBulletType } from "src/core/bullet-utils";
 
-const SORT_ORDER = ['o', ' ', '/', 'x', '<', '>', '-']
 
 function getBulletCharacter(line: string): string {
   const match = line.match(/- \[(.)?\]/)
@@ -74,9 +73,9 @@ export class CommandHandler {
             for (let i = start; i <= end; i++) lines.push(editor.getLine(i))
 
             const sorted = [...lines].sort((a, b) => {
-              const ai = SORT_ORDER.indexOf(getBulletCharacter(a))
-              const bi = SORT_ORDER.indexOf(getBulletCharacter(b))
-              const categoryDiff = (ai === -1 ? Infinity : ai) - (bi === -1 ? Infinity : bi)
+              const ac = getBulletCharacter(a).charCodeAt(0)
+              const bc = getBulletCharacter(b).charCodeAt(0)
+              const categoryDiff = ac - bc
               if (categoryDiff !== 0) return categoryDiff
               return getBulletText(a).localeCompare(getBulletText(b))
             })
