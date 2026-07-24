@@ -27,30 +27,27 @@ export class CommandHandler {
         id: `change-bullet-to-${character.toLowerCase()}`,
         name: `Change bullet to ${name}`,
         icon,
-        editorCheckCallback: (checking, editor, view) => {
+        editorCallback: (editor) => {
           const cursor = editor.getCursor()
           const line = editor.getLine(cursor.line)
-          const isBullet = isBulletText(line)
 
-          if (isBullet) {
-            if (!checking) {
-              const newType = AVAILABLE_BULLETS_TYPES.find(
-                (type) => type.character === character
-              )
+          const newType = AVAILABLE_BULLETS_TYPES.find(
+            (type) => type.character === character
+          )
 
-              if (!newType) {
-                console.error(`Type ${character} not found`)
-                return false
-              }
-
-              const newText = updateBulletType(line, newType)
-              editor.setLine(cursor.line, newText)
-            }
-
-            return true
+          if (!newType) {
+            console.error(`Type ${character} not found`)
+            return
           }
 
-          return false;
+          let lineToProcess = line
+          if (!isBulletText(line)) {
+            const leading = line.match(/^(\s*)/)?.[1] ?? ''
+            lineToProcess = `${leading}- [ ] ${line.trimStart()}`
+          }
+
+          const newText = updateBulletType(lineToProcess, newType)
+          editor.setLine(cursor.line, newText)
         },
       });
     });
