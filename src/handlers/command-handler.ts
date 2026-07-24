@@ -1,5 +1,6 @@
 import BuJoPlugin, { AVAILABLE_BULLETS_TYPES } from "src";
 import { isBulletText, updateBulletType } from "src/core/bullet-utils";
+import { Notice } from "obsidian";
 
 
 function getBulletCharacter(line: string): string {
@@ -50,6 +51,61 @@ export class CommandHandler {
         },
       });
     });
+
+    this.plugin.addCommand({
+      id: 'migrate-bullets',
+      name: 'Migrate bullets from previous daily note',
+      icon: 'calendar-sync',
+      callback: async () => {
+        const { vault, workspace } = this.plugin.app
+        const internalPlugins = (this.plugin.app as any).internalPlugins
+        const dailyNotesInstance = internalPlugins?.plugins?.['daily-notes']?.instance
+        const format: string = dailyNotesInstance?.options?.format || 'YYYY-MM-DD'
+        const folder: string = (dailyNotesInstance?.options?.folder?.trim() || '').replace(/\/$/, '')
+
+        const today = (window as any).moment()
+        const todayBasename = today.format(format)
+        const allFiles = vault.getMarkdownFiles()
+        const dailyFiles = folder
+          ? allFiles.filter(f => f.path.startsWith(folder + '/'))
+          : allFiles
+
+        const todayFile = dailyFiles.find(f => f.basename === todayBasename)
+        if (!todayFile) {
+          new Notice("Could not find today's daily note")
+          return
+        }
+
+        await workspace.getLeaf(false).openFile(todayFile)
+
+        const prevFile = dailyFiles
+          .map(f => ({ file: f, m: (window as any).moment(f.basename, format, true) }))
+          .filter(({ m }) => m.isValid() && m.isBefore(today, 'day'))
+          .sort((a, b) => b.m.valueOf() - a.m.valueOf())[0]?.file
+
+        if (!prevFile) {
+          new Notice('No previous daily note found')
+          return
+        }
+
+        const prevContent = await vault.read(prevFile)
+        const migrateLines = prevContent
+          .split('\n')
+          .filter(line => { const c = getBulletCharacter(line); return c === '>' || c === '/' || c === ' ' })
+          .map(line => getBulletCharacter(line) === '>' ? line.replace('[>]', '[ ]') : line)
+
+        if (migrateLines.length === 0) {
+          new Notice(`No bullets to migrate from ${prevFile.basename}`)
+          return
+        }
+
+        await vault.process(todayFile, (data) => {
+          return data.trimEnd() + '\n' + migrateLines.join('\n') + '\n'
+        })
+
+        new Notice(`Migrated ${migrateLines.length} bullet${migrateLines.length === 1 ? '' : 's'} from ${prevFile.basename}`)
+      }
+    })
 
     this.plugin.addCommand({
       id: 'sort-bullets',
