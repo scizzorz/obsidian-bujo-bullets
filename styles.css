@@ -39,21 +39,13 @@ li[data-task="x"] > p > input {
   }
 }
 
-/* [-] Canceled Task */
+/* [-] Partial Task */
 input[data-task="-"],
 li[data-task="-"] > input,
 li[data-task="-"] > p > input {
   &:checked {
-    color:var(--text-faint);
     -webkit-mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHg9IjMiIHk9IjMiIHJ4PSIyIi8+PHBhdGggZD0iTTggMTJoOCIvPjwvc3ZnPg==");
   }
-}
-
-body:not(.tasks) .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task]:is([data-task="-"]),
-body:not(.tasks) .markdown-preview-view ul li[data-task="-"].task-list-item.is-checked,
-body:not(.tasks) li[data-task="-"].task-list-item.is-checked  {
-	color: var(--text-faint);
-	text-decoration:line-through solid var(--text-faint) 1px;
 }
 
 /* [>] Migrated Task */
@@ -61,9 +53,15 @@ input[data-task=">"],
 li[data-task=">"] > input,
 li[data-task=">"] > p > input {
   &:checked {
-    color:var(--text-faint);
+    color:var(--text-muted);
     -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHg9IjMiIHk9IjMiIHJ4PSIyIi8+PHBhdGggZD0iTTggMTJoOCIvPjxwYXRoIGQ9Im0xMiAxNiA0LTQtNC00Ii8+PC9zdmc+");
   }
+}
+
+body:not(.tasks) .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task]:is([data-task=">"]),
+body:not(.tasks) .markdown-preview-view ul li[data-task=">"].task-list-item.is-checked,
+body:not(.tasks) li[data-task=">"].task-list-item.is-checked  {
+	color: var(--text-muted);
 }
 
 /* [<] Scheduled Task */
@@ -76,6 +74,12 @@ li[data-task="<"] > p > input {
   }
 }
 
+body:not(.tasks) .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task]:is([data-task="<"]),
+body:not(.tasks) .markdown-preview-view ul li[data-task="<"].task-list-item.is-checked,
+body:not(.tasks) li[data-task="<"].task-list-item.is-checked  {
+	color: var(--text-muted);
+}
+
 /* [*] Event */
 input[data-task="*"],
 li[data-task="*"] > input,
@@ -85,13 +89,21 @@ li[data-task="*"] > p > input {
   }
 }
 
-/* [/] Partial Task */
+/* [/] Canceled Task */
 input[data-task="/"],
 li[data-task="/"] > input,
 li[data-task="/"] > p > input {
   &:checked {
+    color:var(--text-faint);
     -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHg9IjMiIHk9IjMiIHJ4PSIyIi8+PGxpbmUgeDE9IjkiIHgyPSIxNSIgeTE9IjE1IiB5Mj0iOSIvPjwvc3ZnPg==");
   }
+}
+
+body:not(.tasks) .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task]:is([data-task="/"]),
+body:not(.tasks) .markdown-preview-view ul li[data-task="/"].task-list-item.is-checked,
+body:not(.tasks) li[data-task="/"].task-list-item.is-checked  {
+	color: var(--text-faint);
+	text-decoration:line-through solid var(--text-faint) 1px;
 }
 
 /* [ ] Incomplete Task */

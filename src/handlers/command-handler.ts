@@ -91,7 +91,7 @@ export class CommandHandler {
         const prevContent = await vault.read(prevFile)
         const migrateLines = prevContent
           .split('\n')
-          .filter(line => { const c = getBulletCharacter(line); return c === '>' || c === '/' || c === ' ' })
+          .filter(line => { const c = getBulletCharacter(line); return c === '>' || c === '-' || c === ' ' })
           .map(line => getBulletCharacter(line) === '>' ? line.replace('[>]', '[ ]') : line)
 
         if (migrateLines.length === 0) {

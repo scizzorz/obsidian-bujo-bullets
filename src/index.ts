@@ -16,9 +16,9 @@ export type Bullet = {
 
 export const AVAILABLE_BULLETS_TYPES: Bullet[] = [
   { name: 'Incomplete', character: ' ', icon: 'square' },
-  { name: 'Partial', character: '/', icon: 'square-slash' },
+  { name: 'Partial', character: '-', icon: 'square-minus' },
   { name: 'Complete', character: 'x', icon: 'square-x' },
-  { name: 'Irrelevant', character: '-', icon: 'square-minus' },
+  { name: 'Irrelevant', character: '/', icon: 'square-slash' },
   { name: 'Migrated', character: '>', icon: 'square-arrow-right' },
   { name: 'Scheduled', character: '<', icon: 'calendar-check-2' },
   { name: 'Event', character: '*', icon: 'calendar' },
