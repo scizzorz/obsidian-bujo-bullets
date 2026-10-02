@@ -63,24 +63,26 @@ export class CommandHandler {
         const format: string = dailyNotesInstance?.options?.format || 'YYYY-MM-DD'
         const folder: string = (dailyNotesInstance?.options?.folder?.trim() || '').replace(/\/$/, '')
 
-        const today = (window as any).moment()
-        const todayBasename = today.format(format)
+        const activeFile = workspace.getActiveFile()
+        if (!activeFile) {
+          new Notice('No active note found')
+          return
+        }
+
         const allFiles = vault.getMarkdownFiles()
         const dailyFiles = folder
           ? allFiles.filter(f => f.path.startsWith(folder + '/'))
           : allFiles
 
-        const todayFile = dailyFiles.find(f => f.basename === todayBasename)
-        if (!todayFile) {
-          new Notice("Could not find today's daily note")
+        const activeMoment = (window as any).moment(activeFile.basename, format, true)
+        if (!activeMoment.isValid() || !dailyFiles.some(f => f.path === activeFile.path)) {
+          new Notice('Active note is not a daily note')
           return
         }
 
-        await workspace.getLeaf(false).openFile(todayFile)
-
         const prevFile = dailyFiles
           .map(f => ({ file: f, m: (window as any).moment(f.basename, format, true) }))
-          .filter(({ m }) => m.isValid() && m.isBefore(today, 'day'))
+          .filter(({ m }) => m.isValid() && m.isBefore(activeMoment, 'day'))
           .sort((a, b) => b.m.valueOf() - a.m.valueOf())[0]?.file
 
         if (!prevFile) {
@@ -99,7 +101,7 @@ export class CommandHandler {
           return
         }
 
-        await vault.process(todayFile, (data) => {
+        await vault.process(activeFile, (data) => {
           return data.trimEnd() + migrateLines.join('\n')
         })
 
