@@ -100,7 +100,7 @@ export class CommandHandler {
         }
 
         await vault.process(todayFile, (data) => {
-          return data.trimEnd() + '\n' + migrateLines.join('\n') + '\n'
+          return data.trimEnd() + migrateLines.join('\n')
         })
 
         new Notice(`Migrated ${migrateLines.length} bullet${migrateLines.length === 1 ? '' : 's'} from ${prevFile.basename}`)
