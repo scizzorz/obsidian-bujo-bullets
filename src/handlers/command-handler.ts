@@ -42,8 +42,9 @@ export class CommandHandler {
 
           let lineToProcess = line
           if (!isBulletText(line)) {
-            const leading = line.match(/^(\s*)/)?.[1] ?? ''
-            lineToProcess = `${leading}- [ ] ${line.trimStart()}`
+            // Convert plain list items (-, *, +) to tasks rather than nesting the marker
+            const [, leading, content] = line.match(/^(\s*)(?:[-*+]\s+)?(.*)$/) ?? ['', '', line]
+            lineToProcess = `${leading}- [ ] ${content}`
           }
 
           const newText = updateBulletType(lineToProcess, newType)
